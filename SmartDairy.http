@@ -1,0 +1,6 @@
+@SmartDairy_HostAddress = http://localhost:5226
+
+GET {{SmartDairy_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
