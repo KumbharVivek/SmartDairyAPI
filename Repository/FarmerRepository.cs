@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿ using Microsoft.EntityFrameworkCore;
 using SmartDairy.Context;
 using SmartDairy.Entities;
 using SmartDairy.Interface;
@@ -43,17 +43,17 @@ namespace SmartDairy.Repository
 
         public async Task UpdateAsync(Farmer farmer)
         {
-            var existingFarmer = await _context.Farmers.FindAsync(farmer.FarmerId);
+            var data = await _context.Farmers.FindAsync(farmer.FarmerId);
 
-            if (existingFarmer == null)
+            if (data == null)
                 return;
 
-            existingFarmer.FarmerCode = farmer.FarmerCode;
-            existingFarmer.FarmerName = farmer.FarmerName;
-            existingFarmer.Mobile = farmer.Mobile;
-            existingFarmer.Village = farmer.Village;
-            existingFarmer.Address = farmer.Address;
-            existingFarmer.IsActive = farmer.IsActive;
+            data.FarmerCode = farmer.FarmerCode;
+            data.FarmerName = farmer.FarmerName;
+            data.Mobile = farmer.Mobile;
+            data.Village = farmer.Village;
+            data.Address = farmer.Address;
+            data.IsActive = farmer.IsActive;
 
             await _context.SaveChangesAsync();
         }
