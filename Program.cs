@@ -177,26 +177,18 @@ namespace SmartDairy
 
             var app = builder.Build();
 
-
-
             // Swagger Enable for Render
 
             app.UseSwagger();
             app.UseSwaggerUI();
 
-
-
             // CORS
 
             app.UseCors("AllowAll");
 
-
-
             // Exception Middleware
 
             app.UseMiddleware<ExceptionMiddleware>();
-
-
 
             // Authentication
 
@@ -204,9 +196,10 @@ namespace SmartDairy
 
             app.UseAuthorization();
 
-
-
             // Controllers
+
+            app.UseDefaultFiles();
+            app.UseStaticFiles();
 
             app.MapControllers();
 
