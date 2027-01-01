@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: smart-dairy
+    runtime: docker
+    repo: https://github.com/KumbharVivek/SmartDairyAPI
+    branch: master
+    dockerfilePath: ./Dockerfile
+    autoDeploy: true
+    healthCheckPath: /swagger/index.html
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: ConnectionStrings__ConStr
+        sync: false
+      - key: Jwt__Key
+        generateValue: true
+      - key: Jwt__Issuer
+        value: SmartDairy
+      - key: Jwt__Audience
+        value: SmartDairyUsers

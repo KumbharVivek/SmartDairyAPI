@@ -21,10 +21,6 @@ namespace SmartDairy
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // Render Port Configuration
-            builder.WebHost.UseUrls("http://0.0.0.0:10000");
-
-
             // Controllers
             builder.Services
                 .AddControllers()
