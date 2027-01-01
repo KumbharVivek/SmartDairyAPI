@@ -21,6 +21,10 @@ namespace SmartDairy
         {
             var builder = WebApplication.CreateBuilder(args);
 
+            builder.WebHost.UseUrls(
+                Environment.GetEnvironmentVariable("ASPNETCORE_URLS")
+                ?? "http://0.0.0.0:10000");
+
             // Controllers
             builder.Services
                 .AddControllers()
